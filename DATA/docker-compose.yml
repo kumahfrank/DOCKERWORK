@@ -1,0 +1,14 @@
+services:
+  analysis:
+    build: .
+    container_name: advertising-analysis
+    volumes:
+      - ./output:/app/output
+    environment:
+      PYTHONUNBUFFERED: 1
+    networks:
+      - analysis-net
+
+networks:
+  analysis-net:
+    driver: bridge
